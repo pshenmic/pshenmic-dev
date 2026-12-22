@@ -1,9 +1,6 @@
 import { motion as m } from 'framer-motion'
-import { useCallback } from 'react'
 import Teammate from './Teammate'
 import TeamInfo from './TeamInfo'
-import ActionButtons from '../UI/Button/ActionButtons/ActionButtons'
-import useGlobalStore from '@/store/store'
 import './Team.scss'
 
 const data = [
@@ -73,13 +70,6 @@ const data = [
 ]
 
 function Team () {
-  const setOpenEditingWindow = useGlobalStore(state => state.setOpenEditingWindow)
-  const admin = useGlobalStore(state => state.admin)
-
-  const openEditingWindow = useCallback(() => {
-    setOpenEditingWindow(true)
-  }, [])
-
   return (
     <m.div className={'Team'}>
       <TeamInfo />
@@ -87,7 +77,7 @@ function Team () {
       <div className={'Team__TeammateList'}>
         {data.map((_, idx) => (
           <Teammate
-            key={idx}
+            key={_.username}
             id={idx}
             name={_.name}
             username={_.username}
@@ -97,17 +87,9 @@ function Team () {
             github={_.github}
             discord={_.discord}
             twitter={_.twitter}
-            handleClick={openEditingWindow}
           />
         ))}
       </div>
-      {admin
-        ? <ActionButtons
-          text={'Add to the team'}
-          ariaLabel={'Add to the team'}
-          handleClick={openEditingWindow}
-        />
-        : null}
     </m.div>
   )
 }

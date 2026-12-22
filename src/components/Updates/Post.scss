@@ -1,4 +1,4 @@
-@import '../../assets/styles/mixins.scss';
+@use '../../assets/styles/mixins.scss' as *;
 
 .Post {
     @include listItem;
@@ -9,13 +9,6 @@
 
     &__ContentWrapper {
         display: flex;
-    }
-
-    &__WrapperEditButton {
-        position: absolute;
-        top: 8px;
-        right: 14px;
-        z-index: 10;
     }
 
     &::after {

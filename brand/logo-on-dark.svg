@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="56" viewBox="0 0 376 56" role="img" aria-label="pshenmic.dev">
+<path fill="#F5F8FF" fill-rule="evenodd" d="M0 0H44L56 12V28L44 40H16V56H0V36L16 20 0 4ZM18 12L26 20 18 28H37L42 23V17L37 12Z"/><path fill="#338BFF" d="M24 46H56V56H24Z"/><g fill="none" stroke-width="4.6" stroke-linecap="square" stroke-linejoin="miter"><path transform="translate(78 17)" stroke="#F5F8FF" d="M2 32V4H13Q21 4 21 12V14Q21 22 13 22H2"/>
+<path transform="translate(106 17)" stroke="#F5F8FF" d="M18 4H7Q2 4 2 8.5Q2 13 7 13H14Q19 13 19 17.5Q19 22 14 22H2"/>
+<path transform="translate(132 17)" stroke="#F5F8FF" d="M2 -4V22M2 11Q2 4 10 4H13Q20 4 20 11V22"/>
+<path transform="translate(159 17)" stroke="#F5F8FF" d="M19 22H10Q2 22 2 14V12Q2 4 10 4H13Q20 4 20 11V13H3"/>
+<path transform="translate(186 17)" stroke="#F5F8FF" d="M2 22V4H13Q20 4 20 11V22"/>
+<path transform="translate(213 17)" stroke="#F5F8FF" d="M2 22V4H23Q30 4 30 11V22M16 5V22"/>
+<path transform="translate(250 17)" stroke="#F5F8FF" d="M2.5 4V22M2.5 -4V-3.5"/>
+<path transform="translate(260 17)" stroke="#F5F8FF" d="M18 4H10Q2 4 2 12V14Q2 22 10 22H18"/>
+<rect x="285" y="35" width="6" height="6" fill="#338BFF"/><path transform="translate(297 17)" stroke="#338BFF" d="M21 -4V22H10Q2 22 2 14V12Q2 4 10 4H21"/>
+<path transform="translate(325 17)" stroke="#338BFF" d="M19 22H10Q2 22 2 14V12Q2 4 10 4H13Q20 4 20 11V13H3"/>
+<path transform="translate(352 17)" stroke="#338BFF" d="M2 4L10 22H12L20 4"/>
+</g>
+</svg>

@@ -1,4 +1,4 @@
-@import '../../assets/styles/mixins.scss';
+@use '../../assets/styles/mixins.scss' as *;
 
 @keyframes slidein {
     from {
@@ -25,9 +25,9 @@
     &:before {
         content: '';
         position: absolute;
-        top: 50px;
+        top: 66px;
         width: 1px;
-        height: calc(100% - 100px);
+        height: calc(100% - 116px);
         border-left: 1px dashed rgba(255, 255, 255, 0.20);
     }
 
@@ -37,7 +37,15 @@
     }
 
     &__Title {
+        display: flex;
+        align-items: center;
         font-size: 38px;
+
+        img {
+            width: 10em;
+            height: auto;
+            margin-right: 0.4em;
+        }
 
         &:after {
             content: '{'
@@ -160,8 +168,8 @@
         }
 
         &::before {
-            top: 40px;
-            height: calc(100% - 80px);
+            top: 48px;
+            height: calc(100% - 88px);
         }
     }
 
@@ -175,8 +183,8 @@
         }
         
         &::before {
-            top: 35px;
-            height: calc(100% - 70px);
+            top: 42px;
+            height: calc(100% - 77px);
         }
     }
 

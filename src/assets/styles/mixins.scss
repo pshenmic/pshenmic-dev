@@ -22,34 +22,6 @@ $width-tablet: 940px;
         margin-bottom: 0;
     }
 
-    &__Domain {
-        position: absolute;
-        top: 22px;
-        right: 22px;
-        font-weight: 400;
-        font-size: 10px;
-        text-align: right;
-        color: #62cff6;
-    }
-
-    &__Domain--Admin {
-        right: 60px;
-    }
-
-    &__PendingClaim {
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        color: #fff7cd;
-        letter-spacing: 0.06em;
-        font-weight: 400;
-        font-size: 8px;
-        line-height: 200%;
-        font-family: 'Press Start 2P';
-        padding: 0px 4px;
-        background: #ffbd07;
-    }
-
     &__ImageContainer {
         width: 220px;
         height: 220px;
@@ -61,14 +33,6 @@ $width-tablet: 940px;
             height: 100%;
             object-fit: cover;
         }
-    }
-
-    &__Footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 10px;
-        margin-top: 43px;
     }
 
     &__ContentWrapper {
@@ -103,37 +67,6 @@ $width-tablet: 940px;
         white-space: normal;
     }
 
-    &__ButtonPendingClaims {
-        background-color: #ffbd07 !important;
-    }
-
-    &__ButtonAddTask {
-        background-color: #0275ff !important;
-        margin-left: auto;
-    }
-
-    &__ButtonTasks {
-        &.disabled {
-            border: 1px solid #2e3845;
-            color: #66727d !important;
-            background-color: transparent !important;
-            text-transform: capitalize !important;
-
-            &::after {
-                background: transparent !important;
-                opacity: 1 !important;
-            }
-        }
-    }
-
-    &__WrapperButtons {
-        display: flex;
-        gap: 12px;
-        align-self: center;
-        margin-top: 26px;
-        flex-wrap: wrap;
-    }
-
     &__Description {
         color: #fff;
         font-family: var(--font-mono);
@@ -159,10 +92,6 @@ $width-tablet: 940px;
         &__Description {
             font-size: 12px;
             line-height: 20px;
-        }
-
-        &__ButtonAddTask {
-            margin-left: 0;
         }
     }
 
@@ -214,33 +143,6 @@ $width-tablet: 940px;
         display: none;
     }
 
-    &__Navigation {
-        display: flex;
-        align-items: center;
-        gap: 32px;
-        margin-bottom: 10px;
-        width: 100%;
-        flex-wrap: wrap;
-
-        &__NavButton {
-            color: #fff;
-            font-family: 'Press Start 2P';
-            font-weight: 400;
-            font-size: 16px;
-            transition: .3s color;
-            background: transparent;
-            cursor: pointer;
-
-            &.active {
-                color: #4c9dff;
-            }
-
-            &:hover {
-                color: #4c9dff;
-            }
-        }
-    }
-
     &__Header {
         display: flex;
         justify-content: space-between;
@@ -249,11 +151,6 @@ $width-tablet: 940px;
         margin-bottom: 25px;
         width: 100%;
         flex-wrap: wrap;
-
-        &__Button {
-            background-color: #ffbd07 !important;
-            color: #fff7cd;
-        }
 
         &__ButtonWrapper {
             display: flex;
@@ -333,16 +230,6 @@ $width-tablet: 940px;
 
         a {
             text-decoration: underline;
-        }
-    }
-
-    @media screen and (max-width: 1500px) {
-        &__Navigation {
-            gap: 10px;
-
-            &__NavButton {
-                font-size: 10px;
-            }
         }
     }
 

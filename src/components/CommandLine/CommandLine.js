@@ -1,4 +1,4 @@
-import { useState, useEffect, React } from 'react'
+import { useState, useEffect } from 'react'
 import { motion as m } from 'framer-motion'
 import './CommandLine.scss'
 
@@ -38,22 +38,18 @@ const CodeText = ({ category = '' }) => {
     direction: true
   })
 
-  useEffect(() => setState(state => ({
-    ...state,
-    direction: !state.currentText.length > 0,
-    awaiting: false
-  })), [category])
-
   useEffect(() => {
     const frameTime = (() => {
+      if (state.codeCategory !== category) return 25
       if (state.awaiting) return 1000
       if (!state.direction) return 25
       if (state.tik % 3 === 0 || state.tik % 4 === 0) return 200
       return 10
     })()
 
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setState(({ currentText, rest, activeFunctionId, direction, codeCategory, tik }) => {
+        if (codeCategory !== category) direction = false
         const newState = {
           currentText,
           rest,
@@ -66,24 +62,21 @@ const CodeText = ({ category = '' }) => {
 
         if (direction) { // print text
           if (tik < rest.length) {
-            newState.currentText = newState.currentText + (rest[tik] !== '\n' ? rest[tik] : '<br/>')
+            newState.currentText = newState.currentText + rest[tik]
           } else if (currentText[currentText.length - 1] === '_') {
             newState.currentText = currentText.slice(0, -1)
           } else {
             newState.currentText = newState.currentText + '_'
           }
 
-          if ((tik > rest.length + finalAwaitTimes && newState.currentText.length > 0) || codeCategory !== category) { // Изменено
+          if (tik > rest.length + finalAwaitTimes && newState.currentText.length > 0) {
             newState.direction = false
           }
 
           return newState
         }
 
-        // earth text
-
-        newState.currentText = currentText.replaceAll('<br/>', '\n')
-        newState.currentText = currentText.substring(0, currentText.length - 1).replaceAll('\n', '<br/>')
+        newState.currentText = currentText.slice(0, -1)
 
         if (currentText.length === 0) { // setting new code function
           newState.direction = true
@@ -100,10 +93,11 @@ const CodeText = ({ category = '' }) => {
 
         return newState
       })
-    }, [frameTime])
+    }, frameTime)
+    return () => clearTimeout(timer)
   }, [state, category])
 
-  return <div dangerouslySetInnerHTML={{ __html: state.currentText }}></div>
+  return <div style={{ whiteSpace: 'pre-line' }}>{state.currentText}</div>
 }
 
 const CommandLine = ({ category = 'services' }) => (

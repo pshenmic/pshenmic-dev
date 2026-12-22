@@ -1,10 +1,7 @@
 'use client'
 
 import Post from './Post.js'
-import useGlobalStore from '@/store/store.js'
-import { useCallback } from 'react'
 import { PostTypeEnum } from '@/enums/postTypeEnum'
-import ActionButtons from '../UI/Button/ActionButtons/ActionButtons.js'
 import './Updates.scss'
 
 const posts = [
@@ -16,21 +13,21 @@ const posts = [
     date: '08.07.2024'
   },
   {
-    content: 'Platform Explorer Data Contract deployed to the testnet. <br><br>You can push a custom data contract name alias for the Platform Explorer to make your data contracts in the Network more recognizable.',
+    content: 'Platform Explorer Data Contract deployed to the testnet. \n\nYou can push a custom data contract name alias for the Platform Explorer to make your data contracts in the Network more recognizable.',
     imgSrc: '',
     externalLink: 'https://platform-explorer.com',
     type: PostTypeEnum.STATIC,
     date: '17.06.2024'
   },
   {
-    content: 'PE frontend interface implemented an async data loading and now it shows a nice loader when is being fetched. <br><br>In case there are any errors during requests, user see a common error message',
+    content: 'PE frontend interface implemented an async data loading and now it shows a nice loader when is being fetched. \n\nIn case there are any errors during requests, user see a common error message',
     imgSrc: '',
     externalLink: 'https://platform-explorer.com',
     type: PostTypeEnum.STATIC,
     date: '06.06.2024'
   },
   {
-    content: 'Platform Explorer interface received a huge homepage redesign that now introduces trending lists block and transactions chart! <br><br>Network status block has been also revamped and now clearly shows when network or API is down.',
+    content: 'Platform Explorer interface received a huge homepage redesign that now introduces trending lists block and transactions chart! \n\nNetwork status block has been also revamped and now clearly shows when network or API is down.',
     imgSrc: '',
     externalLink: 'https://platform-explorer.com',
     type: PostTypeEnum.STATIC,
@@ -44,7 +41,7 @@ const posts = [
     date: '18.03.2024'
   },
   {
-    content: 'Platform Explorer backend layer was fully covered with integration tests which ensures it\'s stability and correctness of the API reposnse. <br><br> We also added a separate documentation page, where you can see a public API to use in your projects',
+    content: 'Platform Explorer backend layer was fully covered with integration tests which ensures it\'s stability and correctness of the API reposnse. \n\n We also added a separate documentation page, where you can see a public API to use in your projects',
     imgSrc: '',
     externalLink: 'https://platform-explorer.com',
     type: PostTypeEnum.STATIC,
@@ -88,24 +85,11 @@ const posts = [
 ]
 
 function Updates () {
-  const setOpenEditingWindow = useGlobalStore(state => state.setOpenEditingWindow)
-  const admin = useGlobalStore(state => state.admin)
-  const openEditingWindow = useCallback(() => {
-    setOpenEditingWindow(true)
-  }, [setOpenEditingWindow])
-
   return (
     <div className={'Devspace'}>
       { posts.map((post, id) =>
-        <Post key={'post' + id} post = {post} id={id} handleClick={openEditingWindow}/>
+        <Post key={post.content} post = {post} id={id}/>
       )}
-      {admin
-        ? <ActionButtons
-          text={'add update'}
-          ariaLabel={'add update '}
-          handleClick={openEditingWindow}
-        />
-        : null }
     </div>
   )
 }

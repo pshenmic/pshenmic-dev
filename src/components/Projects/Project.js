@@ -1,46 +1,13 @@
 'use client'
 
-// import Image from 'next/image'
-// import Grade from '../UI/Grade/Grade'
-// import RegistrationButton from '../UI/Button/RegistrationButton/RegistrationButton'
-import Task from './Task'
 import { isValidImageUrl } from '@/lib/isValidImageUrl'
 import { motion as m } from 'framer-motion'
-// import { useState } from 'react'
 import remarkGfm from 'remark-gfm';
 import ReactMarkdown from 'react-markdown'
 import './Project.scss'
 import Link from "next/link";
-// import EditButton from '../UI/Button/EditButton/EditButton'
-// import useGlobalStore from '@/store/store'
 
-function Project({ project, closeHandler, openEditor }) {
-  // const [activeTab, setActiveTab] = useState('ALL')
-  // const admin = useGlobalStore(state => state.admin)
-
-  const TabContent = ({ tab }) => {
-    switch (tab) {
-      case 'ALL':
-        return (
-          <Task />
-        );
-      case 'IN PROGRESS':
-        return (
-          <Task />
-
-        );
-      case 'COMPLETED':
-        return (
-          <Task />
-
-        );
-      default:
-        return (
-          <Task />
-        );
-    }
-  };
-
+function Project({ project, closeHandler }) {
   return (
     <m.div
       className={'Project'}
@@ -54,14 +21,7 @@ function Project({ project, closeHandler, openEditor }) {
             <span>{'<'}</span>
           </button>
           <p className={'Project__Header__Name'}>{project.name}</p>
-          {/*<RegistrationButton text={'2 PENDING CLAIM'} disabled={true} className={'Project__Header__Button'} />*/}
         </div>
-        {/*{admin*/}
-        {/*  ? <div className={'Project__Header__ButtonWrapper'}>*/}
-        {/*    <RegistrationButton text={'ADD TASK'} disabled={true} />*/}
-        {/*    <RegistrationButton text={'EDIT'} handleClick={() => openEditor(project)}/>*/}
-        {/*  </div>*/}
-        {/*  : null}*/}
       </div>
 
       <div className={'Project__ContentContainer'}>
@@ -72,14 +32,10 @@ function Project({ project, closeHandler, openEditor }) {
                 width={220} height={220} />
             </div>
           )}
-          {/*<Grade />*/}
         </div>
-        <ReactMarkdown
-          remarkPlugins={[remarkGfm]}
-          className={'Project__Description'}
-        >
-          {`${project.description}`}
-        </ReactMarkdown>
+        <div className={'Project__Description'}>
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>{`${project.description}`}</ReactMarkdown>
+        </div>
       </div>
 
       {(project.url &&
@@ -91,22 +47,6 @@ function Project({ project, closeHandler, openEditor }) {
           <span>Go to</span>
         </Link>
       )}
-
-      {/* <div className={'Project__Navigation'}>
-        {['ALL', 'IN PROGRESS', 'COMPLETED', 'ABANDONED', 'PAID'].map(tab => (
-          <button
-            key={tab}
-            className={`Project__Navigation__NavButton ${activeTab === tab ? 'active' : ''}`}
-            onClick={(e) => {
-              e.preventDefault();
-              setActiveTab(tab);
-            }}
-          >
-            {tab}
-          </button>
-        ))}
-      </div>
-      <TabContent tab={activeTab} /> */}
     </m.div>
   )
 }

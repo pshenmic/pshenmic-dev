@@ -3,40 +3,32 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint src --max-warnings 0"
   },
   "dependencies": {
-    "@react-spring/web": "^9.7.5",
-    "bip39": "^3.1.0",
-    "dash": "github:owl352/js-dash-sdk",
-    "framer-motion": "^11.0.0",
-    "localforage": "^1.10.0",
-    "next": "^16.0.8",
-    "react": "^19.2.1",
-    "react-dom": "^19.2.1",
-    "react-dropzone": "^14.2.3",
-    "react-hook-form": "^7.52.2",
-    "react-intersection-observer": "^9.14.1",
-    "react-markdown": "^9.0.3",
-    "react-router": "^6.21.1",
-    "react-router-dom": "^6.21.1",
-    "react-toastify": "^10.0.6",
-    "remark-gfm": "^4.0.0",
-    "sass": "^1.69.5",
-    "zustand": "^4.5.5"
+    "framer-motion": "^15.0.3",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "react-router": "^8.5.5",
+    "remark-gfm": "^4.0.1",
+    "sass": "^1.109.0"
   },
   "engines": {
-    "node": ">=20.8.0"
+    "node": "^22.22.0 || >=24"
   },
   "license": "MIT",
-  "packageManager": "yarn@1.22.19+sha1.4ba7fc5c6e704fce2066ecbfb0b0d8976fe62447",
+  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610",
   "devDependencies": {
-    "@eslint/js": "^9.17.0",
-    "eslint": "^9.17.0",
-    "eslint-plugin-react": "^7.37.2",
-    "globals": "^15.14.0"
+    "@eslint-react/eslint-plugin": "^5.30.9",
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.3.4",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "typescript": "^6.0.3"
   }
 }

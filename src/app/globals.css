@@ -90,42 +90,6 @@ a {
   text-decoration: none;
 }
 
-.Toastify__toast-body > div:last-child > p{
-  color: #fff;
-  font-size: 14px;
-  font-family: var(--font-mono);
-}
-
-.Toastify__toast-icon {
-  margin-inline-end: 2px;
-
-  >img {
-    width: 22px;
-    height: 22px;
-    position: relative;
-  }
-}
-
-.Toastify__toast--error {
-  background: #FF0000 !important;
-}
-
-.Toastify__toast--success {
-  background: #00FF00 !important;
-}
-
-.Toastify__toast--warning {
-  background: #ffbd07 !important;
-}
-
-.Toastify__toast--info {
-  background: #0275ff !important;
-}
-
-.Toastify__progress-bar-theme--light {
-  background-color: #fff !important;
-}
-
 @media (prefers-color-scheme: dark) {
   html {
     color-scheme: dark;
